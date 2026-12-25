@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d97757">
+<title>Ledgerly · 报销可视化</title>
+<link rel="icon" href="favicon.ico?v=20261224-orange" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261224-orange">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261224-orange">
+<link rel="stylesheet" href="style.css?v=20261224-brandfont">
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/tesseract/tesseract.min.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+</head>
+<body class="theme-c">
+<div id="splash" aria-hidden="true"><div class="splash-inner"><svg class="splash-icon" viewBox="0 0 100 100" fill="#fff"><path d="M30 10h32l16 16v52l-8-7-8 7-8-7-8 7-8-7-8 7V10z"/><rect x="40" y="34" width="24" height="5" rx="2.5" fill="#d97757"/><rect x="40" y="46" width="24" height="5" rx="2.5" fill="#d97757"/><rect x="40" y="58" width="15" height="5" rx="2.5" fill="#d97757"/><circle cx="74" cy="72" r="14" fill="#fff"/><path d="m67 72 5 5 9-10" fill="none" stroke="#d97757" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="splash-name">Ledgerly</div><div class="splash-line"></div><div class="splash-sub">报销可视化</div></div></div>
+
+<!-- 登录 / 注册 / 找回密码 -->
+<div id="loginView" hidden>
+  <div class="auth-wrap">
+  <form class="login-card auth-card" id="loginForm" autocomplete="on">
+    <div class="auth-head"><div class="logo-ring"><img src="icon-192x192.png?v=20261224-orange" alt="Ledgerly"></div><h1>欢迎使用 Ledgerly</h1><p class="sub">报销记录，一目了然</p></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><input id="lu" name="username" placeholder="账号 / 邮箱" autocomplete="username" required autofocus></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="lp" type="password" placeholder="密码" autocomplete="current-password" required><button type="button" class="eye" data-eye="lp" aria-label="显示或隐藏密码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="auth-row end"><a href="#" id="toForgot">忘记？</a></div>
+    <div id="loginErr" class="err" role="alert"></div>
+    <button class="btn primary auth-btn" type="submit" id="loginBtn">登录</button>
+    <div class="auth-switch">还没有账号？<a href="#" id="toRegister">注册账号</a></div>
+    <div class="agree"><input type="checkbox" id="agreeLogin"><span class="agree-text">阅读并同意<a href="#" data-doc="termsDlg">《用户协议》</a>和<a href="#" data-doc="privacyDlg">《隐私政策》</a></span></div>
+  </form>
+
+  <form class="login-card auth-card" id="registerForm" autocomplete="on" hidden>
+    <div class="auth-head"><div class="logo-ring"><img src="icon-192x192.png?v=20261224-orange" alt="Ledgerly"></div><h1>注册账号</h1><p class="sub">使用邮箱注册 Ledgerly</p></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><input id="rgEmail" type="email" placeholder="邮箱" autocomplete="email" required></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><input id="rgCode" inputmode="numeric" maxlength="6" placeholder="6 位验证码" autocomplete="one-time-code" required><button type="button" class="code-btn" id="rgCodeBtn">获取验证码</button></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><input id="rgName" placeholder="姓名" autocomplete="name" maxlength="32" required></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="rgPw" type="password" placeholder="设置密码（至少 8 位）" autocomplete="new-password" required><button type="button" class="eye" data-eye="rgPw" aria-label="显示或隐藏密码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="rgPw2" type="password" placeholder="确认密码" autocomplete="new-password" required><button type="button" class="eye" data-eye="rgPw2" aria-label="显示或隐藏密码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div id="registerErr" class="err" role="alert"></div>
+    <button class="btn primary auth-btn" type="submit" id="registerBtn">注册</button>
+    <div class="auth-switch">已有账号？<a href="#" class="toLogin">去登录</a></div>
+    <div class="agree"><input type="checkbox" id="agreeRegister"><span class="agree-text">阅读并同意<a href="#" data-doc="termsDlg">《用户协议》</a>和<a href="#" data-doc="privacyDlg">《隐私政策》</a></span></div>
+  </form>
+
+  <form class="login-card auth-card" id="forgotForm" autocomplete="on" hidden>
+    <div class="auth-head"><div class="logo-ring"><img src="icon-192x192.png?v=20261224-orange" alt="Ledgerly"></div><h1>找回密码</h1><p class="sub">通过邮箱验证码重置密码</p></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><input id="fgEmail" type="email" placeholder="注册邮箱" autocomplete="email" required></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><input id="fgCode" inputmode="numeric" maxlength="6" placeholder="6 位验证码" autocomplete="one-time-code" required><button type="button" class="code-btn" id="fgCodeBtn">获取验证码</button></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="fgPw" type="password" placeholder="新密码（至少 8 位）" autocomplete="new-password" required><button type="button" class="eye" data-eye="fgPw" aria-label="显示或隐藏密码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="pill"><span class="pill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><input id="fgPw2" type="password" placeholder="确认新密码" autocomplete="new-password" required><button type="button" class="eye" data-eye="fgPw2" aria-label="显示或隐藏密码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div id="forgotErr" class="err" role="alert"></div>
+    <button class="btn primary auth-btn" type="submit" id="forgotBtn">重置密码</button>
+    <div class="auth-switch"><a href="#" class="toLogin">返回登录</a></div>
+  </form>
+  </div>
+</div>
+
+<dialog id="termsDlg" class="doc-dlg">
+  <h3>用户协议</h3>
+  <div class="doc-body">
+    <p>欢迎使用 Ledgerly（以下简称“本服务”）。注册或使用本服务即表示你已阅读并同意本协议。</p>
+    <p><b>1. 服务内容</b>：本服务用于个人及团队的报销记录、凭证图片管理与汇总导出。管理员可查看其团队成员提交的报销记录。</p>
+    <p><b>2. 账号</b>：请使用本人邮箱注册并妥善保管密码与验证码；因保管不当造成的损失由账号持有人承担。不得冒用他人身份注册。</p>
+    <p><b>3. 使用规范</b>：不得利用本服务上传违法、侵权或与报销无关的内容；不得攻击、干扰服务正常运行。违规账号可被停用。</p>
+    <p><b>4. 数据</b>：你提交的报销数据归你（或你所属团队）所有。服务可能因维护、故障暂时中断，我们会尽力保障数据安全，但不对不可抗力造成的损失承担责任，请自行保留重要凭证原件。</p>
+    <p><b>5. 变更</b>：本协议如有更新，将在本页面公布；继续使用即视为接受更新后的协议。</p>
+  </div>
+  <div class="dlg-bar"><button class="btn primary" type="button" onclick="termsDlg.close()">我知道了</button></div>
+</dialog>
+
+<dialog id="privacyDlg" class="doc-dlg">
+  <h3>隐私政策</h3>
+  <div class="doc-body">
+    <p>我们重视你的隐私。本政策说明 Ledgerly 如何收集与使用你的信息。</p>
+    <p><b>1. 收集的信息</b>：注册邮箱、姓名、加密存储的密码（不可逆哈希），以及你主动提交的报销记录、金额、说明与凭证图片、头像。</p>
+    <p><b>2. 使用目的</b>：仅用于账号登录验证、发送邮箱验证码、展示与汇总你的报销数据，以及管理员的团队报销管理。</p>
+    <p><b>3. 共享</b>：除发送验证码邮件所必需的邮件服务商外，我们不会向第三方出售或共享你的个人信息；团队管理员可查看成员提交的报销记录。</p>
+    <p><b>4. 存储与安全</b>：数据存储于本服务服务器，采用加密连接传输；密码以哈希形式保存，验证码短期有效且单次使用。</p>
+    <p><b>5. 你的权利</b>：你可以随时修改密码、更新头像；如需注销账号或删除数据，请联系管理员处理。</p>
+  </div>
+  <div class="dlg-bar"><button class="btn primary" type="button" onclick="privacyDlg.close()">我知道了</button></div>
+</dialog>
+
+<!-- 主界面 -->
+<div class="shell" id="appView" hidden>
+<header class="top">
+  <div class="brand"><img class="mark-img" src="icon-192x192.png?v=20261224-orange" alt="Ledgerly"><span>Ledgerly</span></div>
+  <div class="top-actions">
+    <span class="export-wrap">
+      <button class="btn ghost" id="exportBtn" type="button" aria-haspopup="menu" aria-expanded="false" onclick="openExportMenu(event)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span class="lbl">导出</span></button>
+      <span class="export-menu" id="exportMenu" role="menu" hidden>
+        <button type="button" role="menuitem" onclick="exportAs('pdf')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>PDF 文档</button>
+        <button type="button" role="menuitem" onclick="exportAs('docx')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Word 文档</button>
+        <button type="button" role="menuitem" onclick="exportAs('xlsx')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Excel 表格</button>
+        <button type="button" role="menuitem" onclick="exportAs('csv')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>CSV 表格</button>
+        <button type="button" role="menuitem" onclick="exportAs('png')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>图片 PNG</button>
+      </span>
+    </span>
+    <details class="menu" id="userMenu">
+      <summary><span class="avatar" id="avatar"></span><span class="uname" id="who"></span></summary>
+      <div class="menu-pop">
+        <div class="menu-head">
+          <span class="avatar avatar-lg" id="menuAvatar"></span>
+          <span class="menu-id"><b id="menuName"></b><small id="menuUser"></small></span>
+        </div>
+        <button onclick="pickAvatar()"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>更换头像</button>
+        <button onclick="openUsers()" id="menuUsers" hidden>员工管理</button>
+        <button onclick="openName()"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 17c.6-1.6 1.9-2.4 3.5-2.4s2.9.8 3.5 2.4M15 10h4M15 14h4"/></svg>用户名设置</button>
+        <button onclick="openPw()"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>修改密码</button>
+        <button type="button" class="menu-version" onclick="checkWebUpdate()"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span>系统版本</span><span class="ver-num">Web v2.14</span><span class="ver-check">检查更新 ›</span></button>
+        <button class="menu-logout" onclick="logout()"><svg class="menu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>退出登录</button>
+      </div>
+    </details>
+  </div>
+</header>
+
+<button id="fab" type="button" aria-label="添加记录" onclick="document.body.classList.add('composer-open');setTimeout(()=>document.getElementById('desc').focus(),250)">＋</button>
+<aside class="composer" id="composer">
+  <button id="composerClose" type="button" aria-label="关闭" onclick="document.body.classList.remove('composer-open')">×</button>
+  <div class="composer-box">
+    <div id="previews"></div>
+    <div id="progWrap" hidden><div id="progTrack"><div id="progBar"></div></div><div id="progText"></div></div>
+    <div id="drop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span>上传截图<small>点击 / 拖拽 / Ctrl+V</small></span></div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <textarea id="desc" enterkeyhint="done" placeholder="描述一下这笔花销，例如「昨天和客户吃饭 238元」"></textarea>
+    <div class="bar"><span id="status"></span><button id="addBtn" class="btn primary" onclick="addEntry()">识别并添加</button></div>
+  </div>
+</aside>
+
+<main class="content">
+  <div class="toolbar">
+    <select id="monthSel" onchange="render()"></select>
+    <select id="viewSel" onchange="changeScope(this.value)" hidden></select>
+  </div>
+  <div id="report">
+    <h2 id="rTitle">报销汇总</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="charts">
+      <div class="chart-card"><h3>类别占比</h3><div class="cwrap"><canvas id="pie"></canvas></div></div>
+      <div class="chart-card"><h3>支出趋势</h3><div class="cwrap"><canvas id="bar"></canvas></div></div>
+    </div>
+    <div id="byUser"></div>
+    <h3 class="tbl-title">明细</h3>
+    <table><thead><tr><th>日期</th><th>类别</th><th class="r">金额</th><th>说明</th><th>截图</th><th data-noexp></th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+</main>
+</div>
+
+<!-- 用户名设置 -->
+<dialog id="nameDlg">
+  <form method="dialog" onsubmit="return false" id="nameForm">
+    <h3>用户名设置</h3>
+    <label>用户名（1-30 个字符）<input id="nameInput" maxlength="30" required></label>
+    <div class="err" id="nameErr" role="alert"></div>
+    <div class="dlg-bar"><button class="btn ghost" type="button" onclick="nameDlg.close()">取消</button><button class="btn primary" type="submit" id="nameSave">保存</button></div>
+  </form>
+</dialog>
+
+<!-- 修改密码 -->
+<dialog id="pwDlg">
+  <form method="dialog" onsubmit="return false" id="pwForm">
+    <h3>修改密码</h3>
+    <label>旧密码<input type="password" id="pwOld" autocomplete="current-password" required></label>
+    <label>新密码（至少 8 位）<input type="password" id="pwNew" autocomplete="new-password" minlength="8" required></label>
+    <label>确认新密码<input type="password" id="pwNew2" autocomplete="new-password" minlength="8" required></label>
+    <div id="pwErr" class="err" role="alert"></div>
+    <div class="dlg-bar"><button class="btn ghost" type="button" onclick="pwDlg.close()">取消</button><button class="btn primary" type="submit" id="pwSave">保存</button></div>
+  </form>
+</dialog>
+
+<!-- 员工管理 -->
+<dialog id="usersDlg" class="wide">
+  <div class="dlg-head"><h3>员工管理</h3><button class="danger" onclick="usersDlg.close()" aria-label="关闭">×</button></div>
+  <div id="userList"></div>
+  <form id="userForm" class="user-add" autocomplete="off">
+    <h4>添加员工</h4>
+    <div class="grid2">
+      <label>账号<input id="nuName" required pattern="[A-Za-z0-9_.@\-]+" minlength="2" maxlength="32" placeholder="如 zhangsan"></label>
+      <label>姓名<input id="nuDisp" required maxlength="32" placeholder="如 张三"></label>
+      <label>初始密码（至少 8 位）<input id="nuPw" required minlength="8" type="text" placeholder="员工首次登录后自行修改"></label>
+      <label class="chk"><input type="checkbox" id="nuAdmin">设为管理员（可查看全部员工报销）</label>
+    </div>
+    <div id="userErr" class="err"></div>
+    <button class="btn primary" type="submit">添加</button>
+  </form>
+</dialog>
+
+<!-- 头像裁剪 -->
+<dialog id="cropDlg">
+  <h3>调整头像</h3>
+  <p class="crop-hint">拖动图片调整位置，滚轮 / 双指 / 滑杆缩放</p>
+  <div id="cropStage">
+    <img id="cropImg" alt="" draggable="false">
+    <div class="crop-ring"></div>
+  </div>
+  <label class="crop-zoom">缩放<input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1" aria-label="缩放"></label>
+  <div class="dlg-bar"><button class="btn ghost" type="button" id="cropCancel">取消</button><button class="btn primary" type="button" id="cropOk">确认</button></div>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<input type="file" id="avatarFile" accept="image/*" hidden>
+<script src="app.js?v=20261224-profile"></script>
+</body>
+</html>
+

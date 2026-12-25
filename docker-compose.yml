@@ -1,0 +1,28 @@
+services:
+  ledgerly:
+    build: ./server
+    image: ledgerly:latest
+    container_name: ledgerly
+    restart: unless-stopped
+    ports:
+      # 宿主机端口:容器端口。只想本机/反代访问可改成 "127.0.0.1:8000:8000"
+      - "8000:8000"
+    environment:
+      # 首次启动自动创建管理员（账号已存在则跳过，之后可删掉这两行）
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-管理员}
+      # 邮件验证码（二选一，见 .env.example）：Resend 或 SMTP
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes:
+      # 数据库、凭证图、头像都存在这个卷里，升级/重建容器不丢数据
+      - ledgerly-data:/data
+
+volumes:
+  ledgerly-data:

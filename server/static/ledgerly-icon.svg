@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Apple Continuous Superellipse Squircle -->
+    <clipPath id="squircle-clip">
+      <path d="M 336 0 L 688 0 C 816 0, 892 0, 958 66 C 1024 132, 1024 208, 1024 336 L 1024 688 C 1024 816, 1024 892, 958 958 C 892 1024, 816 1024, 688 1024 L 336 1024 C 208 1024, 132 1024, 66 958 C 0 892, 0 816, 0 688 L 0 336 C 0 208, 0 132, 66 66 C 132 0, 208 0, 336 0 Z"/>
+    </clipPath>
+
+    <!-- Vertical Frosted Receipt Stem Clip -->
+    <clipPath id="receipt-stem-clip">
+      <path d="M 256 230 C 256 207, 269 196, 284 196 C 294 196, 296 209, 305 209 C 314 209, 316 196, 326 196 C 336 196, 338 209, 347 209 C 356 209, 358 196, 368 196 C 378 196, 380 209, 389 209 C 398 209, 400 196, 410 196 C 416 196, 421 198, 426 203 L 509 286 C 514 291, 516 296, 516 303 L 516 746 C 516 774, 494 796, 466 796 L 314 796 C 281 796, 256 771, 256 738 Z"/>
+    </clipPath>
+
+    <!-- Horizontal Ledger Bar Clip -->
+    <clipPath id="ledger-bar-clip">
+      <rect x="260" y="580" width="524" height="216" rx="54"/>
+    </clipPath>
+
+    <!-- 1. Background Deep Ocean Blue & Tech Indigo Stage -->
+    <linearGradient id="bg-base" x1="12%" y1="4%" x2="88%" y2="96%">
+      <stop offset="0%" stop-color="#1B3F94"/>
+      <stop offset="38%" stop-color="#112866"/>
+      <stop offset="76%" stop-color="#09163C"/>
+      <stop offset="100%" stop-color="#040A1F"/>
+    </linearGradient>
+
+    <radialGradient id="bg-keylight" cx="26%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#2563EB" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bg-backlight" cx="58%" cy="66%" r="52%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#4F46E5" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09163C" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="squircle-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.62"/>
+      <stop offset="30%" stop-color="#60A5FA" stop-opacity="0.24"/>
+      <stop offset="70%" stop-color="#1D4ED8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.34"/>
+    </linearGradient>
+
+    <!-- 2. Pure Multi-Stop 3D Floor & Cast Shadows (Renderer-Universal, Zero Filter Artifacts) -->
+    <radialGradient id="floor-ambient-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#010514" stop-opacity="0.68"/>
+      <stop offset="48%" stop-color="#02081F" stop-opacity="0.38"/>
+      <stop offset="78%" stop-color="#040D2E" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#040D2E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="floor-contact-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00030E" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#02071C" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#02071C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="floor-cyan-caustic" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Cast shadow from vertical receipt onto horizontal sapphire bar -->
+    <linearGradient id="stem-cast-on-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#030B26" stop-opacity="0.52"/>
+      <stop offset="38%" stop-color="#061542" stop-opacity="0.24"/>
+      <stop offset="75%" stop-color="#0A2160" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0A2160" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 3. Horizontal Sapphire-Cyan Crystal Glass Ledger Bar -->
+    <linearGradient id="bar-3d-thickness" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="55%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+
+    <linearGradient id="bar-crystal-fill" x1="18%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.94"/>
+      <stop offset="46%" stop-color="#2563EB" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#312E81" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="bar-top-gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0F9FF" stop-opacity="0.62"/>
+      <stop offset="18%" stop-color="#BAE6FD" stop-opacity="0.20"/>
+      <stop offset="65%" stop-color="#1E3A8A" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <radialGradient id="bar-inner-caustic" cx="68%" cy="92%" r="48%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="bar-rim-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.32"/>
+    </linearGradient>
+
+    <!-- Approval Checkmark Glass Badge -->
+    <radialGradient id="badge-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="badge-fill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#E0F2FE" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.18"/>
+    </linearGradient>
+
+    <linearGradient id="badge-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.32"/>
+    </linearGradient>
+
+    <!-- 4. Vertical Frosted White-Ice Glass Receipt Stem -->
+    <linearGradient id="receipt-3d-lip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <linearGradient id="receipt-frosted-body" x1="12%" y1="3%" x2="86%" y2="97%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+      <stop offset="32%" stop-color="#F0F7FF" stop-opacity="0.82"/>
+      <stop offset="64%" stop-color="#DBEAFE" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.56"/>
+    </linearGradient>
+
+    <!-- Smooth Subsurface Frosted Refraction of Sapphire Bar behind Receipt -->
+    <radialGradient id="frosted-cyan-bleed" cx="62%" cy="82%" r="54%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.50"/>
+      <stop offset="48%" stop-color="#2563EB" stop-opacity="0.28"/>
+      <stop offset="82%" stop-color="#60A5FA" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="frosted-overlap-tint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="58%" stop-color="#38BDF8" stop-opacity="0.04"/>
+      <stop offset="66%" stop-color="#0284C7" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.38"/>
+    </linearGradient>
+
+    <radialGradient id="frosted-top-highlight" cx="18%" cy="14%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="receipt-diagonal-sheen" x1="0%" y1="0%" x2="100%" y2="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <linearGradient id="receipt-rim-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="40%" stop-color="#F0F9FF" stop-opacity="0.72"/>
+      <stop offset="78%" stop-color="#93C5FD" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <!-- 5. 3D Folded Corner Cast Shadow & Ear -->
+    <radialGradient id="fold-cast-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#071745" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#0D2566" stop-opacity="0.22"/>
+      <stop offset="78%" stop-color="#1E3A8A" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="fold-ear-fill" x1="12%" y1="12%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="52%" stop-color="#E0F2FE" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <!-- Embossed Expense Line Pills -->
+    <linearGradient id="pill-header" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.86"/>
+    </linearGradient>
+
+    <linearGradient id="pill-row" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.84"/>
+      <stop offset="100%" stop-color="#DBEAFE" stop-opacity="0.60"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#squircle-clip)">
+    <!-- Stage Background -->
+    <rect width="1024" height="1024" fill="url(#bg-base)"/>
+    <rect width="1024" height="1024" fill="url(#bg-keylight)"/>
+    <rect width="1024" height="1024" fill="url(#bg-backlight)"/>
+
+    <!-- Subtle Architectural Depth Rings -->
+    <circle cx="520" cy="512" r="376" fill="none" stroke="#60A5FA" stroke-opacity="0.06" stroke-width="2"/>
+    <circle cx="520" cy="512" r="276" fill="none" stroke="#93C5FD" stroke-opacity="0.05" stroke-width="1.5"/>
+
+    <!-- 3D Floor Ambient Shadow, Contact Shadow & Cyan Glass Caustic Glow -->
+    <ellipse cx="526" cy="820" rx="296" ry="58" fill="url(#floor-ambient-shadow)"/>
+    <ellipse cx="520" cy="803" rx="258" ry="26" fill="url(#floor-contact-shadow)"/>
+    <ellipse cx="640" cy="812" rx="170" ry="34" fill="url(#floor-cyan-caustic)"/>
+
+    <!-- PIECE 1: Horizontal Sapphire-Cyan Crystal Glass Ledger Bar (Foot of L) -->
+    <!-- 3D Lower Crystal Bevel Lip (+7px depth) -->
+    <rect x="260" y="587" width="524" height="216" rx="54" fill="url(#bar-3d-thickness)"/>
+    <!-- Main Translucent Sapphire-Cyan Crystal Body -->
+    <rect x="260" y="580" width="524" height="216" rx="54" fill="url(#bar-crystal-fill)"/>
+
+    <g clip-path="url(#ledger-bar-clip)">
+      <!-- Internal Prism Gloss & Bottom Caustic -->
+      <rect x="260" y="580" width="524" height="216" fill="url(#bar-top-gloss)"/>
+      <rect x="260" y="580" width="524" height="216" fill="url(#bar-inner-caustic)"/>
+      <!-- Top Specular Bevel Strip -->
+      <rect x="260" y="580" width="524" height="10" fill="#F0F9FF" fill-opacity="0.34"/>
+      <!-- Physical Cast Shadow Thrown by Vertical Receipt onto Horizontal Bar -->
+      <rect x="512" y="580" width="96" height="216" fill="url(#stem-cast-on-bar)"/>
+    </g>
+
+    <!-- Crisp Specular Crystal Rim -->
+    <rect x="261.5" y="581.5" width="521" height="213" rx="52.5" fill="none" stroke="url(#bar-rim-stroke)" stroke-width="3"/>
+
+    <!-- Approval Checkmark Frosted Emblem on Right Wing of L -->
+    <circle cx="652" cy="688" r="84" fill="url(#badge-halo)"/>
+    <circle cx="652" cy="692" r="54" fill="#07194A" fill-opacity="0.26"/>
+    <circle cx="652" cy="688" r="54" fill="url(#badge-fill)" stroke="url(#badge-rim)" stroke-width="2.5"/>
+    <!-- Floating Checkmark Shadow + Crisp White Checkmark -->
+    <path d="M 628 693 L 645 710 L 678 676" fill="none" stroke="#081E5C" stroke-opacity="0.32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 628 689 L 645 706 L 678 672" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- PIECE 2: Vertical Frosted Ice-White Glass Folded Receipt (Stem of L) -->
+    <!-- 3D Lower Frosted Acrylic Thickness Lip (+6px depth) -->
+    <path d="M 256 236 C 256 213, 269 202, 284 202 L 410 202 L 516 309 L 516 752 C 516 780, 494 802, 466 802 L 314 802 C 281 802, 256 777, 256 744 Z" fill="url(#receipt-3d-lip)"/>
+
+    <!-- Main Frosted Glass Receipt Body -->
+    <path d="M 256 230 C 256 207, 269 196, 284 196 C 294 196, 296 209, 305 209 C 314 209, 316 196, 326 196 C 336 196, 338 209, 347 209 C 356 209, 358 196, 368 196 C 378 196, 380 209, 389 209 C 398 209, 400 196, 410 196 C 416 196, 421 198, 426 203 L 509 286 C 514 291, 516 296, 516 303 L 516 746 C 516 774, 494 796, 466 796 L 314 796 C 281 796, 256 771, 256 738 Z" fill="url(#receipt-frosted-body)"/>
+
+    <!-- Internal Frosted Refractions, Sheen & Fold Cast Shadow -->
+    <g clip-path="url(#receipt-stem-clip)">
+      <!-- Silky Frosted Subsurface Bleed where Receipt overlaps Sapphire Bar -->
+      <rect x="256" y="196" width="260" height="600" fill="url(#frosted-overlap-tint)"/>
+      <rect x="256" y="460" width="260" height="340" fill="url(#frosted-cyan-bleed)"/>
+      <rect x="256" y="196" width="260" height="360" fill="url(#frosted-top-highlight)"/>
+      <rect x="256" y="196" width="260" height="600" fill="url(#receipt-diagonal-sheen)"/>
+
+      <!-- Left Vertical Specular Edge Highlight -->
+      <rect x="256" y="196" width="9" height="600" fill="#FFFFFF" fill-opacity="0.32"/>
+
+      <!-- Subtle Perforated Receipt Tear/Total Divider Line -->
+      <line x1="308" y1="546" x2="464" y2="546" stroke="#FFFFFF" stroke-opacity="0.46" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 14"/>
+
+      <!-- Soft 3D Cast Shadow Underneath the 45-Degree Folded Top-Right Corner -->
+      <ellipse cx="472" cy="296" rx="74" ry="58" fill="url(#fold-cast-shadow)"/>
+    </g>
+
+    <!-- Embossed 3D Frosted Expense Line-Item Pills (with Contact Elevation Shadows) -->
+    <!-- Pill Shadows -->
+    <rect x="308" y="352" width="96" height="24" rx="12" fill="#0F296B" fill-opacity="0.16"/>
+    <rect x="308" y="406" width="154" height="20" rx="10" fill="#0F296B" fill-opacity="0.14"/>
+    <rect x="308" y="448" width="128" height="20" rx="10" fill="#0F296B" fill-opacity="0.12"/>
+    <rect x="308" y="490" width="100" height="20" rx="10" fill="#0F296B" fill-opacity="0.10"/>
+    <!-- Pill Bodies -->
+    <rect x="308" y="348" width="96" height="24" rx="12" fill="url(#pill-header)" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1"/>
+    <rect x="308" y="402" width="154" height="20" rx="10" fill="url(#pill-row)"/>
+    <rect x="308" y="444" width="128" height="20" rx="10" fill="url(#pill-row)" opacity="0.88"/>
+    <rect x="308" y="486" width="100" height="20" rx="10" fill="url(#pill-row)" opacity="0.74"/>
+
+    <!-- Crisp Specular Rim Border Around Vertical Frosted Receipt -->
+    <path d="M 256 230 C 256 207, 269 196, 284 196 C 294 196, 296 209, 305 209 C 314 209, 316 196, 326 196 C 336 196, 338 209, 347 209 C 356 209, 358 196, 368 196 C 378 196, 380 209, 389 209 C 398 209, 400 196, 410 196 C 416 196, 421 198, 426 203 L 509 286 C 514 291, 516 296, 516 303 L 516 746 C 516 774, 494 796, 466 796 L 314 796 C 281 796, 256 771, 256 738 Z" fill="none" stroke="url(#receipt-rim-stroke)" stroke-width="3"/>
+
+    <!-- Elevated 3D Folded Top-Right Corner Ear -->
+    <path d="M 415 197 L 415 268 C 415 287, 428 300, 447 300 L 515 300 C 515 295, 512 290, 508 286 L 426 203 C 422 199, 418 197, 415 197 Z" fill="url(#fold-ear-fill)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Outer Anodized Squircle Glass Bevel Highlight -->
+    <path d="M 336 2 L 688 2 C 815 2, 891 2, 956.5 67.5 C 1022 133, 1022 209, 1022 336 L 1022 688 C 1022 815, 1022 891, 956.5 956.5 C 891 1022, 815 1022, 688 1022 L 336 1022 C 209 1022, 133 1022, 67.5 956.5 C 2 891, 2 815, 2 688 L 2 336 C 2 209, 2 133, 67.5 67.5 C 133 2, 209 2, 336 2 Z" fill="none" stroke="url(#squircle-bevel)" stroke-width="4"/>
+  </g>
+</svg>

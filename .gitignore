@@ -19,3 +19,10 @@ DerivedData/
 .env
 .env.*
 *.log
+
+# Server
+.env
+server/data/
+server/__pycache__/
+*.db
+!.env.example
