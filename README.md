@@ -15,8 +15,10 @@
 
 ## 快速开始（只想用，不想部署）
 
-到 [Releases](https://github.com/laotomd/ledgerly/releases) 下载 APK 安装即可。
-该 APK 连接官方服务器 `your-server.example.com`，可直接邮箱注册使用。
+到 [Releases](https://github.com/laotomd/ledgerly/releases) 下载 APK 安装即可，
+可直接用邮箱注册使用，数据与网页版、iOS 版互通。
+自部署用户请按下面用 Docker 部署自己的服务器，并把客户端源码里的服务器地址
+（`your-server.example.com`）改成自己的域名后重新打包。
 
 ## 自部署（Docker 一键）
 
