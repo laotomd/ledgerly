@@ -1,0 +1,21 @@
+# Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# iOS
+ios/**/xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Misc
+.DS_Store
+.env
+.env.*
+*.log
