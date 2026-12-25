@@ -13,14 +13,10 @@
 - 自定义头像（圆形裁剪）、用户名设置
 - 网页版 + 安卓 + iOS 三端同一账号、数据互通
 
-## 快速开始（只想用，不想部署）
-
-到 [Releases](https://github.com/laotomd/ledgerly/releases) 下载 APK 安装即可，
-可直接用邮箱注册使用，数据与网页版、iOS 版互通。
-自部署用户请按下面用 Docker 部署自己的服务器，并把客户端源码里的服务器地址
-（`your-server.example.com`）改成自己的域名后重新打包。
-
 ## 自部署（Docker 一键）
+
+本项目需自部署使用：先在自己的 VPS 部署服务器，再把客户端源码里的服务器地址
+（`your-server.example.com`）改成自己的域名后自行打包 Android / iOS 客户端。
 
 在自己的 VPS 上：
 
